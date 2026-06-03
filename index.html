@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朱大胆生日快乐</title>
+
+<style>
+html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+canvas{
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    font-size:60px;
+    margin:0;
+    text-shadow:0 0 20px gold;
+}
+
+p{
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="text">
+    <h1>🎂朱大胆🎂</h1>
+    <p>生日快乐！</p >
+    <p>愿你大胆追梦，大胆发财，大胆快乐！</p >
+</div>
+
+<canvas id="c"></canvas>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+window.onresize=resize;
+
+const particles=[];
+
+function firework(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height*0.6;
+
+ for(let i=0;i<120;i++){
+   particles.push({
+     x,y,
+     dx:(Math.random()-0.5)*8,
+     dy:(Math.random()-0.5)*8,
+     life:100,
+     color:`hsl(${Math.random()*360},100%,60%)`
+   });
+ }
+}
+
+setInterval(firework,800);
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ ctx.fillStyle="rgba(0,0,0,0.2)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,index)=>{
+   p.x+=p.dx;
+   p.y+=p.dy;
+   p.life--;
+
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,2,0,Math.PI*2);
+   ctx.fillStyle=p.color;
+   ctx.fill();
+
+   if(p.life<=0){
+      particles.splice(index,1);
+   }
+ });
+}
+
+animate();
+</script>
+
+</body>
+</html>
